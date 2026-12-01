@@ -1,10 +1,9 @@
 name: Shared workflow policy
 on:
   pull_request:
-    paths: [".github/workflows/**"]
+  merge_group:
   push:
     branches: [main]
-    paths: [".github/workflows/**"]
   workflow_dispatch:
 
 concurrency:
@@ -16,4 +15,14 @@ permissions:
 
 jobs:
   validate:
-    uses: codeandsolder/ci-workflows/.github/workflows/workflow-concurrency.yml@034d5d9ead046ab8841a02f9a56d239e0482e59f # main
+    uses: codeandsolder/ci-workflows/.github/workflows/workflow-concurrency.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
+
+  merge-gate:
+    name: Usque workflow policy merge gate
+    needs: [validate]
+    if: ${{ always() }}
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["validate","success"]]
