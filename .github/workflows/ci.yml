@@ -58,7 +58,7 @@ jobs:
     name: Usque Go merge gate
     needs: [lint-and-test]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@8de5c29b43d0dca1c58ee0753911a234bf6717ca # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@90570c900dd82063f22459ae01eaf7a6c05e22a7 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
