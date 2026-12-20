@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	codeberg.org/miekg/dns v0.6.158
 	github.com/Diniboy1123/connect-ip-go v0.0.0-20261213152932-780f1c005fe0
-	github.com/quic-go/quic-go v0.66.0
+	github.com/quic-go/quic-go v0.67.0
 	github.com/songgao/water v0.0.0-20200317203138-2b4b6d7c09d8
 	github.com/spf13/cobra v1.10.2
 	github.com/txthinking/runnergroup v0.0.0-20250224021307-5864ffeb65ae
