@@ -3,7 +3,7 @@ module github.com/Diniboy1123/usque
 go 1.27.5
 
 require (
-	codeberg.org/miekg/dns v0.6.158
+	codeberg.org/miekg/dns v0.6.161
 	github.com/Diniboy1123/connect-ip-go v0.0.0-20261213152932-780f1c005fe0
 	github.com/quic-go/quic-go v0.67.0
 	github.com/songgao/water v0.0.0-20200317203138-2b4b6d7c09d8
